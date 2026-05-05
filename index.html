@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SPO Smart Printing Online Services</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0f0f;color:#f0f0f0;font-family:'Segoe UI',Tahoma,sans-serif;min-height:100vh}
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:#111}
+  ::-webkit-scrollbar-thumb{background:#FF6B35;border-radius:2px}
+  input::placeholder,textarea::placeholder{color:#444}
+  select option{background:#1e1e1e;color:#f0f0f0}
+  button:disabled{opacity:0.35;cursor:not-allowed}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+  @keyframes fadein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  optgroup{color:#888;font-style:normal}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+// ══════════════════════════════════════════════
+//  SPO ENTERPRISE AI AUTOMATION SYSTEM v3.0
+//  Apna WhatsApp number aur details neeche
+//  DEFAULT_CONFIG mein change karein
+// ══════════════════════════════════════════════
+
+const DEFAULT_CONFIG = {
+  businessName: "SPO SMART PRINTING ONLINE SERVICES",
+  tagline: "Digital Solutions for Modern Businesses",
+  whatsapp: "923001234567",   // ← APNA NUMBER YAHAN
+  phone: "0300-1234567",
+  email: "info@sposmart.pk",
+  address: "Lahore, Pakistan",
+  jazzcash: "0300-1234567",   // ← JazzCash number
+  easypaisa: "0300-1234567",  // ← EasyPaisa number
+  bankName: "Meezan Bank",
+  bankAccount: "01234567890123",
+  bankTitle: "SPO Smart Services",
+  adminPassword: "spo2024",   // ← Admin password
+  primaryColor: "#FF6B35",
+  accentColor: "#4ECDC4",
+  currency: "Rs.",
+};
+
+const DEFAULT_SERVICES = [
+  {id:"dm1",category:"Digital Marketing",name:"Social Media Management",price:15000,maxPrice:35000,unit:"/month",active:true,desc:"Facebook, Instagram, TikTok"},
+  {id:"dm2",category:"Digital Marketing",name:"Facebook/Instagram Ads",price:10000,maxPrice:50000,unit:"/month",active:true,desc:"Paid advertising campaigns"},
+  {id:"dm3",category:"Digital Marketing",name:"Content Creation",price:8000,maxPrice:20000,unit:"/month",active:true,desc:"Posts, reels, stories"},
+  {id:"dm4",category:"Digital Marketing",name:"Brand Identity",price:20000,maxPrice:60000,unit:" one-time",active:true,desc:"Logo, colors, style guide"},
+  {id:"seo1",category:"SEO Services",name:"Basic SEO Package",price:12000,maxPrice:12000,unit:"/month",active:true,desc:"On-page + Google setup"},
+  {id:"seo2",category:"SEO Services",name:"Advanced SEO",price:25000,maxPrice:25000,unit:"/month",active:true,desc:"Full technical + backlinks"},
+  {id:"seo3",category:"SEO Services",name:"Local SEO",price:8000,maxPrice:8000,unit:"/month",active:true,desc:"Google Maps + local rankings"},
+  {id:"seo4",category:"SEO Services",name:"E-commerce SEO",price:30000,maxPrice:30000,unit:"/month",active:true,desc:"Product + category optimization"},
+  {id:"web1",category:"Web Development",name:"Landing Page",price:15000,maxPrice:25000,unit:" one-time",active:true,desc:"Single page, mobile responsive"},
+  {id:"web2",category:"Web Development",name:"Business Website",price:35000,maxPrice:70000,unit:" one-time",active:true,desc:"5-10 pages, SSL, hosting"},
+  {id:"web3",category:"Web Development",name:"E-commerce Store",price:60000,maxPrice:150000,unit:" one-time",active:true,desc:"Online shop + payment gateway"},
+  {id:"web4",category:"Web Development",name:"Custom Web App",price:100000,maxPrice:500000,unit:" one-time",active:true,desc:"Tailored software solution"},
+  {id:"pr1",category:"Printing",name:"Business Cards (100 pcs)",price:1500,maxPrice:3000,unit:"",active:true,desc:"Glossy / matte finish"},
+  {id:"pr2",category:"Printing",name:"Banner (per sqft)",price:80,maxPrice:150,unit:"",active:true,desc:"Flex / vinyl printing"},
+  {id:"pr3",category:"Printing",name:"Brochures (100 pcs)",price:3000,maxPrice:6000,unit:"",active:true,desc:"Tri-fold / bi-fold"},
+  {id:"pr4",category:"Printing",name:"Flyers (500 pcs)",price:2500,maxPrice:5000,unit:"",active:true,desc:"A5 / A4 size"},
+  {id:"pr5",category:"Printing",name:"Stickers (100 pcs)",price:1200,maxPrice:2500,unit:"",active:true,desc:"Cut-to-shape vinyl"},
+  {id:"pr6",category:"Printing",name:"T-Shirt Print (per piece)",price:500,maxPrice:1200,unit:"",active:true,desc:"DTF / screen print"},
+];
+
+const TIME_SLOTS = ["09:00 AM","10:00 AM","11:00 AM","12:00 PM","02:00 PM","03:00 PM","04:00 PM","05:00 PM","06:00 PM"];
+const CAT_ICONS  = {"Digital Marketing":"📱","SEO Services":"🔍","Web Development":"🌐","Printing":"🖨️"};
+const CAT_COLORS = {"Digital Marketing":"#FF6B35","SEO Services":"#4ECDC4","Web Development":"#45B7D1","Printing":"#96CEB4"};
+
+const PITCH_TEMPLATES = [
+  {type:"Restaurant",   msg:"Assalam-o-Alaikum! 🍽️ Kya aapka restaurant online hai? SPO aapke liye:\n✅ Professional website\n✅ Facebook/Instagram marketing\n✅ Google Maps listing\n✅ Menu design & printing\n\nFREE consultation: "},
+  {type:"Boutique",     msg:"Assalam-o-Alaikum! 👗 Apni boutique ko online le jayein! SPO:\n✅ E-commerce store\n✅ Social media management\n✅ Brand identity design\n✅ Printing materials\n\nFREE demo: "},
+  {type:"Clinic",       msg:"Assalam-o-Alaikum! 🏥 Clinic ki online presence zaroor honi chahiye! SPO:\n✅ Professional website\n✅ Google SEO\n✅ Appointment system\n✅ Visiting cards & brochures\n\nFREE consultation: "},
+  {type:"Real Estate",  msg:"Assalam-o-Alaikum! 🏠 Property business mein online presence = zyada clients! SPO:\n✅ Property listing website\n✅ Social media ads\n✅ SEO for local searches\n✅ Marketing materials\n\nDemo dekhein: "},
+  {type:"General",      msg:"Assalam-o-Alaikum! 💼 Apna business online le jayein! SPO SMART PRINTING:\n✅ AI-powered customer system\n✅ Digital Marketing\n✅ Website Development\n✅ SEO + Printing Services\n\nFREE 30-min consultation: "},
+];
+
+const {useState, useRef, useEffect} = React;
+
+function App() {
+  const [view,      setView]      = useState("customer");
+  const [adminTab,  setAdminTab]  = useState("dashboard");
+  const [custTab,   setCustTab]   = useState("chat");
+  const [config,    setConfig]    = useState(DEFAULT_CONFIG);
+  const [services,  setServices]  = useState(DEFAULT_SERVICES);
+  const [leads,     setLeads]     = useState([]);
+  const [bookings,  setBookings]  = useState([]);
+  const [orders,    setOrders]    = useState([]);
+  const [invoices,  setInvoices]  = useState([]);
+  const [messages,  setMessages]  = useState([{role:"assistant",content:"Assalam-o-Alaikum! 👋 Welcome to **SPO SMART PRINTING ONLINE SERVICES**!\n\nMain aapka AI Assistant hoon:\n\n📱 Digital Marketing\n🔍 SEO Services\n🌐 Website Development\n🖨️ Printing Services\n\nKis cheez mein madad karoon? 😊"}]);
+  const [input,     setInput]     = useState("");
+  const [loading,   setLoading]   = useState(false);
+  const [booking,   setBooking]   = useState({name:"",phone:"",email:"",service:"",date:"",time:"",note:""});
+  const [bookDone,  setBookDone]  = useState(false);
+  const [cart,      setCart]      = useState({});
+  const [oInfo,     setOInfo]     = useState({name:"",phone:"",address:"",note:""});
+  const [oDone,     setODone]     = useState(false);
+  const [payM,      setPayM]      = useState("jazzcash");
+  const [payDone,   setPayDone]   = useState(false);
+  const [adminPw,   setAdminPw]   = useState("");
+  const [adminErr,  setAdminErr]  = useState("");
+  const [editSvc,   setEditSvc]   = useState(null);
+  const [selLead,   setSelLead]   = useState(null);
+  const [pitchIdx,  setPitchIdx]  = useState(0);
+  const [notif,     setNotif]     = useState("");
+  const msgEnd = useRef(null);
+
+  useEffect(()=>{ msgEnd.current?.scrollIntoView({behavior:"smooth"}); },[messages]);
+
+  const toast = (m)=>{ setNotif(m); setTimeout(()=>setNotif(""),3000); };
+  const pc = config.primaryColor;
+  const ac = config.accentColor;
+
+  // ── Build AI prompt from live config ──
+  const buildPrompt = ()=>{
+    const active = services.filter(s=>s.active);
+    const cats   = [...new Set(active.map(s=>s.category))];
+    const svcTxt = cats.map(cat=>{
+      const items = active.filter(s=>s.category===cat);
+      return `\n${CAT_ICONS[cat]} ${cat.toUpperCase()}:\n`+items.map(s=>`- ${s.name}: ${config.currency} ${s.price.toLocaleString()}${s.maxPrice!==s.price?" - "+s.maxPrice.toLocaleString():""}${s.unit}`).join("\n");
+    }).join("\n");
+    return `You are AI Assistant for "${config.businessName}". Speak Urdu/English (Hinglish). Be helpful, professional, warm.\nSERVICES:${svcTxt}\nPayment: JazzCash ${config.jazzcash}, EasyPaisa ${config.easypaisa}\nWhatsApp: ${config.whatsapp} | Phone: ${config.phone}\nRULES: Collect name, phone, email, service needed. Encourage booking/WhatsApp. Don't invent services.`;
+  };
+
+  // ── Send AI message ──
+  const sendMsg = async(text)=>{
+    const t=(text||input).trim(); if(!t) return;
+    const msgs=[...messages,{role:"user",content:t}];
+    setMessages(msgs); setInput(""); setLoading(true);
+    try{
+      const res=await fetch("https://api.anthropic.com/v1/messages",{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:buildPrompt(),messages:msgs.map(m=>({role:m.role,content:m.content}))})
+      });
+      const data=await res.json();
+      const reply=data.content?.[0]?.text||"Maafi, dobara try karein.";
+      setMessages(p=>[...p,{role:"assistant",content:reply}]);
+      const phone=t.match(/(\+92|0)[0-9]{9,10}/)?.[0];
+      const email=t.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/)?.[0];
+      const name=t.match(/(?:mera naam|my name is|i am|main hoon)\s+([a-zA-Z\u0600-\u06FF ]+)/i)?.[1]?.trim();
+      if(phone||email){
+        setLeads(p=>[{id:Date.now(),name:name||"—",phone:phone||"—",email:email||"—",source:"AI Chat",msg:t.slice(0,80),date:new Date().toLocaleDateString("en-PK"),time:new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"}),status:"New",notes:""},...p]);
+      }
+    }catch(e){ setMessages(p=>[...p,{role:"assistant",content:"Connection error. Dobara try karein."}]); }
+    finally{ setLoading(false); }
+  };
+
+  const openWA=(msg="")=>{ const t=encodeURIComponent(msg||`Assalam-o-Alaikum! ${config.businessName} ke baare mein jaanna chahta hoon.`); window.open(`https://wa.me/${config.whatsapp}?text=${t}`,"_blank"); };
+  const copyTxt=(t)=>{ navigator.clipboard?.writeText(t); toast("✅ Copy ho gaya!"); };
+  const fmt=(t)=>t.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br/>").replace(/━+/g,'<hr style="border-color:#333;margin:6px 0"/>');
+
+  // ── Booking ──
+  const submitBook=()=>{
+    if(!booking.name||!booking.phone||!booking.service||!booking.date||!booking.time) return;
+    setBookings(p=>[{...booking,id:Date.now(),status:"Confirmed",created:new Date().toLocaleDateString("en-PK")},...p]);
+    setLeads(p=>[{id:Date.now()+1,name:booking.name,phone:booking.phone,email:booking.email||"—",source:"Booking",msg:`${booking.service} — ${booking.date} ${booking.time}`,date:new Date().toLocaleDateString("en-PK"),time:new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"}),status:"Booking",notes:""},...p]);
+    setBookDone(true);
+    openWA(`Assalam-o-Alaikum! Mera naam ${booking.name}. ${booking.service} ke liye appointment: ${booking.date} ${booking.time}. Phone: ${booking.phone}.${booking.note?" Note: "+booking.note:""}`);
+  };
+
+  // ── Cart & Order ──
+  const printItems=services.filter(s=>s.category==="Printing"&&s.active);
+  const cartTotal=printItems.reduce((s,i)=>s+(cart[i.id]||0)*i.price,0);
+  const submitOrder=()=>{
+    if(!oInfo.name||!oInfo.phone||cartTotal===0) return;
+    if(!payDone){ toast("Pehle payment complete karein!"); return; }
+    const items=printItems.filter(i=>cart[i.id]>0).map(i=>`${i.name} ×${cart[i.id]}`).join(", ");
+    const o={id:Date.now(),...oInfo,items,total:cartTotal,payMethod:payM,status:"Pending",date:new Date().toLocaleDateString("en-PK")};
+    setOrders(p=>[o,...p]);
+    setLeads(p=>[{id:Date.now()+1,name:oInfo.name,phone:oInfo.phone,email:"—",source:"Order",msg:items,date:new Date().toLocaleDateString("en-PK"),time:new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"}),status:"Order",notes:""},...p]);
+    setInvoices(p=>[{invNo:"SPO-"+Date.now().toString().slice(-6),date:new Date().toLocaleDateString("en-PK"),client:{name:oInfo.name,phone:oInfo.phone},items:printItems.filter(i=>cart[i.id]>0).map(i=>({...i,qty:cart[i.id]})),total:cartTotal},...p]);
+    setODone(true);
+    openWA(`Order:\n${items}\nTotal: ${config.currency} ${cartTotal.toLocaleString()}\nPayment: ${payM}\nNaam: ${oInfo.name}\nPhone: ${oInfo.phone}\nAddress: ${oInfo.address||"TBD"}`);
+  };
+
+  // ── Stats ──
+  const stats={
+    leads:leads.length, bookings:bookings.length, orders:orders.length,
+    revenue:orders.filter(o=>o.status!=="Cancelled").reduce((s,o)=>s+o.total,0),
+    newL:leads.filter(l=>l.status==="New").length,
+    cont:leads.filter(l=>l.status==="Contacted").length,
+    conv:leads.filter(l=>l.status==="Converted").length,
+  };
+
+  const cats=[...new Set(services.filter(s=>s.active).map(s=>s.category))];
+
+  // ── Styles helpers ──
+  const S={
+    root:{fontFamily:"'Segoe UI',Tahoma,sans-serif",background:"#0f0f0f",color:"#f0f0f0",minHeight:"100vh",display:"flex",flexDirection:"column",maxWidth:860,margin:"0 auto"},
+    hdr:{background:"linear-gradient(135deg,#1a1a1a,#2a1a0a)",borderBottom:`2px solid ${pc}`,padding:"12px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"},
+    logo:{background:pc,color:"#fff",fontWeight:900,fontSize:19,padding:"6px 12px",borderRadius:8,letterSpacing:2},
+    tab:{minWidth:75,padding:"10px 6px",background:"none",border:"none",color:"#555",cursor:"pointer",fontSize:11,fontWeight:600,whiteSpace:"nowrap"},
+    tabOn:{color:pc,borderBottom:`2px solid ${pc}`,background:"#1a1008"},
+    card:{background:"#1a1a1a",border:"1px solid #222",borderRadius:12,padding:14},
+    btn:(bg)=>({background:bg,border:"none",borderRadius:10,color:"#fff",padding:"10px 18px",fontSize:13,fontWeight:700,cursor:"pointer"}),
+    pill:(bg)=>({background:bg||"#333",border:"none",borderRadius:20,color:"#fff",padding:"6px 12px",fontSize:12,fontWeight:600,cursor:"pointer",display:"inline-block"}),
+    inp:{background:"#1e1e1e",border:"1px solid #333",borderRadius:8,color:"#f0f0f0",padding:"9px 11px",fontSize:13,outline:"none",fontFamily:"inherit",width:"100%"},
+    fg:{display:"flex",flexDirection:"column",gap:4,marginBottom:10},
+    lbl:{fontSize:11,color:"#666",fontWeight:600},
+    badge:(col)=>({background:col+"22",color:col,padding:"2px 9px",borderRadius:20,fontSize:10,fontWeight:700}),
+    empty:{textAlign:"center",padding:"50px 20px",color:"#444",fontSize:14},
+    pad:{padding:16,overflowY:"auto",flex:1},
+    h2:{color:pc,marginBottom:14,fontSize:17,fontWeight:800},
+    notif:{position:"fixed",top:16,right:16,background:pc,color:"#fff",padding:"10px 18px",borderRadius:10,fontWeight:700,fontSize:13,zIndex:9999,boxShadow:"0 4px 20px #0008",animation:"fadein .3s"},
+    succ:{textAlign:"center",background:"#141414",borderRadius:12,border:"1px solid #222",padding:32},
+  };
+
+  // ════════════════════════════════════════
+  //  ADMIN LOGIN
+  // ════════════════════════════════════════
+  if(view==="login") return (
+    <div style={{...S.root,justifyContent:"center",alignItems:"center"}}>
+      {notif&&<div style={S.notif}>{notif}</div>}
+      <div style={{background:"#1a1a1a",border:`1px solid ${pc}44`,borderRadius:16,padding:32,width:320,textAlign:"center"}}>
+        <div style={{fontSize:36}}>🔐</div>
+        <div style={{color:pc,fontWeight:800,fontSize:18,margin:"8px 0 4px"}}>Admin Panel Login</div>
+        <div style={{color:"#555",fontSize:12,marginBottom:20}}>SPO Enterprise System</div>
+        <input type="password" placeholder="Password daalein" value={adminPw}
+          onChange={e=>setAdminPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&(adminPw===config.adminPassword?(setView("admin"),setAdminErr(""),setAdminPw("")):setAdminErr("❌ Wrong password!"))}
+          style={{...S.inp,marginBottom:12,textAlign:"center"}}/>
+        {adminErr&&<div style={{color:"#ff4444",fontSize:12,marginBottom:10}}>{adminErr}</div>}
+        <button style={{...S.btn(pc),width:"100%",marginBottom:10}} onClick={()=>adminPw===config.adminPassword?(setView("admin"),setAdminErr(""),setAdminPw("")):setAdminErr("❌ Wrong password!")}>Login</button>
+        <button style={{background:"none",border:"none",color:"#555",cursor:"pointer",fontSize:12}} onClick={()=>setView("customer")}>← Customer View</button>
+      </div>
+    </div>
+  );
+
+  // ════════════════════════════════════════
+  //  ADMIN PANEL
+  // ════════════════════════════════════════
+  if(view==="admin"){
+    const aTabs=[
+      {id:"dashboard",label:"📊 Dashboard"},
+      {id:"services", label:"🛠️ Services"},
+      {id:"leads",    label:`👥 Leads (${stats.leads})`},
+      {id:"bookings", label:`📅 Bookings (${stats.bookings})`},
+      {id:"orders",   label:`📦 Orders (${stats.orders})`},
+      {id:"invoices", label:`🧾 Invoices (${invoices.length})`},
+      {id:"pitch",    label:"📤 Pitch Kit"},
+      {id:"settings", label:"⚙️ Settings"},
+    ];
+    return (
+      <div style={S.root}>
+        {notif&&<div style={S.notif}>{notif}</div>}
+        <div style={S.hdr}>
+          <div style={{display:"flex",alignItems:"center",gap:10}}>
+            <div style={S.logo}>SPO</div>
+            <div><div style={{color:pc,fontWeight:700,fontSize:13}}>ADMIN PANEL</div><div style={{color:"#555",fontSize:10}}>Enterprise Control Center</div></div>
+          </div>
+          <div style={{display:"flex",gap:6}}>
+            <button style={S.pill("#25D366")} onClick={()=>openWA()}>💬 WA</button>
+            <button style={S.pill("#444")} onClick={()=>setView("customer")}>👁️ Preview</button>
+            <button style={S.pill("#ff4444")} onClick={()=>setView("customer")}>🚪 Logout</button>
+          </div>
+        </div>
+        <div style={{display:"flex",overflowX:"auto",background:"#111",borderBottom:"1px solid #222"}}>
+          {aTabs.map(t=><button key={t.id} onClick={()=>setAdminTab(t.id)} style={{...S.tab,...(adminTab===t.id?S.tabOn:{})}}>{t.label}</button>)}
+        </div>
+        <div style={S.pad}>
+
+          {/* DASHBOARD */}
+          {adminTab==="dashboard"&&(
+            <div>
+              <div style={S.h2}>📊 Business Dashboard</div>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:20}}>
+                {[["👥","Total Leads",stats.leads,pc],["📅","Bookings",stats.bookings,ac],["📦","Orders",stats.orders,"#96CEB4"],["💰","Revenue",config.currency+" "+stats.revenue.toLocaleString(),"#FFD700"]].map(([ic,lbl,val,col])=>(
+                  <div key={lbl} style={{background:"#1a1a1a",border:`1px solid ${col}33`,borderRadius:12,padding:16,textAlign:"center"}}>
+                    <div style={{fontSize:26}}>{ic}</div>
+                    <div style={{color:col,fontWeight:800,fontSize:20,margin:"4px 0"}}>{val}</div>
+                    <div style={{color:"#666",fontSize:11}}>{lbl}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                <div style={S.card}>
+                  <div style={{color:pc,fontWeight:700,marginBottom:12}}>Lead Pipeline</div>
+                  {[["🔴 New",stats.newL,pc],["🟡 Contacted",stats.cont,"#FFD700"],["🟢 Converted",stats.conv,"#4CAF50"]].map(([lbl,val,col])=>(
+                    <div key={lbl} style={{display:"flex",justifyContent:"space-between",padding:"8px 0",borderBottom:"1px solid #222"}}>
+                      <span style={{fontSize:13}}>{lbl}</span><span style={{color:col,fontWeight:700}}>{val}</span>
+                    </div>
+                  ))}
+                </div>
+                <div style={S.card}>
+                  <div style={{color:pc,fontWeight:700,marginBottom:12}}>Recent Activity</div>
+                  {leads.slice(0,5).map(l=>(
+                    <div key={l.id} style={{fontSize:12,color:"#888",padding:"4px 0",borderBottom:"1px solid #1a1a1a"}}>
+                      <span style={{color:"#ccc"}}>{l.name!=="—"?l.name:"Guest"}</span> · {l.source} · {l.time}
+                    </div>
+                  ))}
+                  {leads.length===0&&<div style={{color:"#444",fontSize:12}}>Koi activity nahi abhi</div>}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SERVICES */}
+          {adminTab==="services"&&(
+            <div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
+                <div style={S.h2}>🛠️ Services Manager</div>
+                <button style={S.btn(pc)} onClick={()=>setEditSvc({id:"new_"+Date.now(),category:"Digital Marketing",name:"",price:0,maxPrice:0,unit:"/month",active:true,desc:""})}>+ New Service</button>
+              </div>
+              {editSvc&&(
+                <div style={{...S.card,marginBottom:16,border:`1px solid ${pc}44`}}>
+                  <div style={{color:pc,fontWeight:700,marginBottom:12}}>{editSvc.id.startsWith("new")?"New Service":"Edit Service"}</div>
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                    {[["Service Name","name","text"],["Description","desc","text"],["Min Price","price","number"],["Max Price","maxPrice","number"]].map(([lbl,key,type])=>(
+                      <div key={key} style={S.fg}>
+                        <label style={S.lbl}>{lbl}</label>
+                        <input type={type} style={S.inp} value={editSvc[key]} onChange={e=>setEditSvc({...editSvc,[key]:type==="number"?+e.target.value:e.target.value})}/>
+                      </div>
+                    ))}
+                    <div style={S.fg}>
+                      <label style={S.lbl}>Unit</label>
+                      <select style={S.inp} value={editSvc.unit} onChange={e=>setEditSvc({...editSvc,unit:e.target.value})}>
+                        {["/month"," one-time","/year",""].map(u=><option key={u} value={u}>{u||"(none)"}</option>)}
+                      </select>
+                    </div>
+                    <div style={S.fg}>
+                      <label style={S.lbl}>Category</label>
+                      <select style={S.inp} value={editSvc.category} onChange={e=>setEditSvc({...editSvc,category:e.target.value})}>
+                        {Object.keys(CAT_ICONS).map(c=><option key={c}>{c}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                  <div style={{display:"flex",gap:8,marginTop:10}}>
+                    <button style={S.btn(pc)} onClick={()=>{
+                      if(editSvc.id.startsWith("new")) setServices(p=>[...p,editSvc]);
+                      else setServices(p=>p.map(s=>s.id===editSvc.id?editSvc:s));
+                      setEditSvc(null); toast("✅ Service save ho gayi!");
+                    }}>Save</button>
+                    <button style={S.btn("#444")} onClick={()=>setEditSvc(null)}>Cancel</button>
+                  </div>
+                </div>
+              )}
+              {Object.keys(CAT_ICONS).map(cat=>{
+                const catS=services.filter(s=>s.category===cat);
+                if(!catS.length) return null;
+                return(
+                  <div key={cat} style={{marginBottom:18}}>
+                    <div style={{color:CAT_COLORS[cat],fontWeight:700,marginBottom:8,fontSize:14}}>{CAT_ICONS[cat]} {cat}</div>
+                    {catS.map(svc=>(
+                      <div key={svc.id} style={{...S.card,display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 14px",marginBottom:6}}>
+                        <div>
+                          <div style={{fontWeight:600,fontSize:13}}>{svc.name}</div>
+                          <div style={{color:"#555",fontSize:11}}>{svc.desc}</div>
+                          <div style={{color:CAT_COLORS[cat],fontSize:12,marginTop:2}}>{config.currency} {svc.price.toLocaleString()}{svc.maxPrice!==svc.price?" - "+svc.maxPrice.toLocaleString():""}{svc.unit}</div>
+                        </div>
+                        <div style={{display:"flex",gap:6,alignItems:"center"}}>
+                          <div style={{width:36,height:20,borderRadius:10,background:svc.active?"#4CAF50":"#444",cursor:"pointer",display:"flex",alignItems:"center",padding:"0 3px",transition:"all .3s"}}
+                            onClick={()=>setServices(p=>p.map(s=>s.id===svc.id?{...s,active:!s.active}:s))}>
+                            <div style={{width:14,height:14,borderRadius:"50%",background:"#fff",marginLeft:svc.active?16:0,transition:"all .3s"}}/>
+                          </div>
+                          <button style={{...S.pill("#333"),fontSize:11}} onClick={()=>setEditSvc({...svc})}>✏️</button>
+                          <button style={{background:"#ff444420",border:"1px solid #ff444433",borderRadius:20,color:"#ff4444",padding:"5px 10px",fontSize:11,cursor:"pointer"}} onClick={()=>{setServices(p=>p.filter(s=>s.id!==svc.id));toast("🗑️ Deleted");}}>🗑️</button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* LEADS CRM */}
+          {adminTab==="leads"&&(
+            <div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+                <div style={S.h2}>👥 Lead CRM ({leads.length})</div>
+                {leads.length>0&&<button style={{background:"#ff444420",border:"1px solid #ff444433",borderRadius:20,color:"#ff4444",padding:"6px 12px",fontSize:12,cursor:"pointer"}} onClick={()=>{if(window.confirm("Sab leads delete karein?"))setLeads([])}}>Clear All</button>}
+              </div>
+              {selLead?(
+                <div style={{...S.card,border:`1px solid ${pc}44`}}>
+                  <div style={{display:"flex",justifyContent:"space-between",marginBottom:14}}>
+                    <div style={{color:pc,fontWeight:700,fontSize:15}}>Lead Detail</div>
+                    <button style={S.pill("#333")} onClick={()=>setSelLead(null)}>✕ Close</button>
+                  </div>
+                  {[["👤 Name",selLead.name],["📞 Phone",selLead.phone],["✉️ Email",selLead.email],["📌 Source",selLead.source],["📅 Date",selLead.date+" "+selLead.time],["💬 Message",selLead.msg]].map(([lbl,val])=>(
+                    <div key={lbl} style={{display:"flex",gap:12,padding:"7px 0",borderBottom:"1px solid #1a1a1a",fontSize:13}}>
+                      <span style={{color:"#666",minWidth:90}}>{lbl}</span><span style={{color:"#ddd"}}>{val||"—"}</span>
+                    </div>
+                  ))}
+                  <div style={{marginTop:12}}>
+                    <label style={S.lbl}>Notes</label>
+                    <textarea style={{...S.inp,marginTop:4,resize:"vertical"}} rows={2} value={selLead.notes}
+                      onChange={e=>{const u={...selLead,notes:e.target.value};setSelLead(u);setLeads(p=>p.map(l=>l.id===u.id?u:l));}}/>
+                  </div>
+                  <div style={{display:"flex",gap:6,marginTop:12,flexWrap:"wrap"}}>
+                    {["New","Contacted","Converted","Lost"].map(st=>(
+                      <button key={st} style={{...S.pill(selLead.status===st?pc:"#333"),fontSize:11}}
+                        onClick={()=>{const u={...selLead,status:st};setSelLead(u);setLeads(p=>p.map(l=>l.id===u.id?u:l));toast("Status updated!");}}>{st}</button>
+                    ))}
+                    <button style={S.pill("#25D366")} onClick={()=>openWA(`Hi ${selLead.name}! SPO se bol raha hoon.`)}>💬 WhatsApp</button>
+                  </div>
+                </div>
+              ):leads.length===0?<div style={S.empty}>📋 Koi lead nahi abhi</div>:
+              leads.map(l=>(
+                <div key={l.id} style={{...S.card,marginBottom:8,cursor:"pointer"}} onClick={()=>setSelLead(l)}>
+                  <div style={{display:"flex",justifyContent:"space-between"}}>
+                    <div>
+                      <span style={{fontWeight:700,fontSize:13}}>{l.name!=="—"?l.name:"Guest"}</span>
+                      <span style={{...S.badge(l.status==="New"?pc:l.status==="Contacted"?"#FFD700":l.status==="Converted"?"#4CAF50":"#666"),marginLeft:8}}>{l.status}</span>
+                      <span style={{...S.badge(CAT_COLORS[l.source]||"#555"),marginLeft:4,fontSize:9}}>{l.source}</span>
+                    </div>
+                    <span style={{color:"#444",fontSize:10}}>{l.date}</span>
+                  </div>
+                  <div style={{fontSize:12,color:"#777",marginTop:4}}>📞 {l.phone}{l.email!=="—"?" · ✉️ "+l.email:""}</div>
+                  {l.msg&&<div style={{fontSize:11,color:"#555",marginTop:3,fontStyle:"italic"}}>"{l.msg}"</div>}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* BOOKINGS */}
+          {adminTab==="bookings"&&(
+            <div>
+              <div style={S.h2}>📅 Appointments ({bookings.length})</div>
+              {bookings.length===0?<div style={S.empty}>📅 Koi booking nahi abhi</div>:
+              bookings.map(b=>(
+                <div key={b.id} style={{...S.card,marginBottom:8}}>
+                  <div style={{display:"flex",justifyContent:"space-between"}}>
+                    <span style={{fontWeight:700}}>{b.name}</span>
+                    <span style={{...S.badge("#4CAF50")}}>{b.status}</span>
+                  </div>
+                  <div style={{fontSize:12,color:"#888",margin:"4px 0"}}>📞 {b.phone} · 🛠️ {b.service}</div>
+                  <div style={{fontSize:12,color:"#888"}}>📅 {b.date} at {b.time}</div>
+                  <div style={{display:"flex",gap:6,marginTop:8,flexWrap:"wrap"}}>
+                    <button style={S.pill("#25D366")} onClick={()=>openWA(`Hi ${b.name}! Aapki ${b.service} appointment ${b.date} ${b.time} confirm hai.`)}>💬 Confirm WA</button>
+                    {["Confirmed","Completed","Cancelled"].map(st=>(
+                      <button key={st} style={{...S.pill("#333"),fontSize:10}} onClick={()=>setBookings(p=>p.map(x=>x.id===b.id?{...x,status:st}:x))}>{st}</button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* ORDERS */}
+          {adminTab==="orders"&&(
+            <div>
+              <div style={S.h2}>📦 Orders ({orders.length})</div>
+              {orders.length===0?<div style={S.empty}>📦 Koi order nahi abhi</div>:
+              orders.map(o=>(
+                <div key={o.id} style={{...S.card,marginBottom:10}}>
+                  <div style={{display:"flex",justifyContent:"space-between"}}>
+                    <span style={{fontWeight:700}}>{o.name}</span>
+                    <span style={{...S.badge(o.status==="Delivered"?"#4CAF50":o.status==="Cancelled"?"#ff4444":pc)}}>{o.status}</span>
+                  </div>
+                  <div style={{fontSize:12,color:"#888",margin:"4px 0"}}>📞 {o.phone} · 💳 {o.payMethod}</div>
+                  <div style={{fontSize:12,color:"#aaa"}}>{o.items}</div>
+                  <div style={{color:pc,fontWeight:700,marginTop:4}}>{config.currency} {o.total.toLocaleString()}</div>
+                  <div style={{display:"flex",gap:6,marginTop:8,flexWrap:"wrap"}}>
+                    {["Pending","Processing","Ready","Delivered","Cancelled"].map(st=>(
+                      <button key={st} style={{...S.pill(o.status===st?pc:"#333"),fontSize:10}} onClick={()=>setOrders(p=>p.map(x=>x.id===o.id?{...x,status:st}:x))}>{st}</button>
+                    ))}
+                    <button style={S.pill("#25D366")} onClick={()=>openWA(`${o.name} aapka order "${o.items.slice(0,40)}" ${o.status} hai.`)}>💬 Update</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* INVOICES */}
+          {adminTab==="invoices"&&(
+            <div>
+              <div style={S.h2}>🧾 Invoices ({invoices.length})</div>
+              {invoices.length===0?<div style={S.empty}>🧾 Koi invoice nahi abhi</div>:
+              invoices.map(inv=>(
+                <div key={inv.invNo} style={{...S.card,marginBottom:10}}>
+                  <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}>
+                    <span style={{color:pc,fontWeight:700}}>#{inv.invNo}</span>
+                    <span style={{color:"#555",fontSize:12}}>{inv.date}</span>
+                  </div>
+                  <div style={{fontSize:13,marginBottom:8}}>Client: {inv.client?.name} · {inv.client?.phone}</div>
+                  {inv.items?.map(i=>(
+                    <div key={i.id} style={{fontSize:12,color:"#888",display:"flex",justifyContent:"space-between",marginBottom:4}}>
+                      <span>{i.name} ×{i.qty}</span><span>{config.currency} {(i.price*i.qty).toLocaleString()}</span>
+                    </div>
+                  ))}
+                  <div style={{borderTop:"1px solid #333",marginTop:8,paddingTop:8,display:"flex",justifyContent:"space-between",color:pc,fontWeight:700}}>
+                    <span>Total</span><span>{config.currency} {inv.total?.toLocaleString()}</span>
+                  </div>
+                  <div style={{display:"flex",gap:6,marginTop:10}}>
+                    <button style={S.pill("#333")} onClick={()=>copyTxt(`Invoice #${inv.invNo}\nDate: ${inv.date}\nClient: ${inv.client?.name} | ${inv.client?.phone}\n\n${inv.items?.map(i=>`${i.name} x${i.qty}: ${config.currency} ${(i.price*i.qty).toLocaleString()}`).join("\n")}\n\nTotal: ${config.currency} ${inv.total?.toLocaleString()}\nFrom: ${config.businessName}`)}>📋 Copy</button>
+                    <button style={S.pill("#25D366")} onClick={()=>openWA(`Invoice #${inv.invNo}\nDate: ${inv.date}\nClient: ${inv.client?.name}\nTotal: ${config.currency} ${inv.total?.toLocaleString()}`)}>💬 Send WA</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* PITCH KIT */}
+          {adminTab==="pitch"&&(
+            <div>
+              <div style={S.h2}>📤 Business Pitch Kit</div>
+              <div style={{...S.card,background:"linear-gradient(135deg,#1f1510,#2a1a0a)",border:`1px solid ${pc}33`,marginBottom:16}}>
+                <div style={{color:pc,fontWeight:700,marginBottom:8}}>🎯 Businesses Ko Attract Karne Ka Tareeqa</div>
+                <div style={{fontSize:12,color:"#aaa",lineHeight:2}}>
+                  1. <strong style={{color:"#fff"}}>Demo Link Share Karein</strong> — Is HTML file ka demo businesses ko dikhayein<br/>
+                  2. <strong style={{color:"#fff"}}>WhatsApp Campaign</strong> — Neeche ready templates use karein<br/>
+                  3. <strong style={{color:"#fff"}}>Social Media</strong> — "AI-powered system" wali posts viral hoti hain<br/>
+                  4. <strong style={{color:"#fff"}}>Referral</strong> — Existing clients se dusre businesses refer karwayein<br/>
+                  5. <strong style={{color:"#fff"}}>Packages Bechein</strong> — Neeche 3 packages ready hain pitching ke liye
+                </div>
+              </div>
+
+              <div style={{color:"#666",fontSize:12,marginBottom:8}}>📱 WhatsApp Message Templates:</div>
+              <div style={{display:"flex",gap:8,marginBottom:12,flexWrap:"wrap"}}>
+                {PITCH_TEMPLATES.map((t,i)=>(
+                  <button key={i} onClick={()=>setPitchIdx(i)} style={{...S.pill(pitchIdx===i?pc:"#2a2a2a"),fontSize:11,border:`1px solid ${pitchIdx===i?pc:"#333"}`}}>{t.type}</button>
+                ))}
+              </div>
+              <div style={{...S.card,border:`1px solid ${pc}33`,marginBottom:20}}>
+                <div style={{fontSize:13,color:"#ddd",lineHeight:1.9,whiteSpace:"pre-wrap",marginBottom:12}}>
+                  {PITCH_TEMPLATES[pitchIdx].msg}<span style={{color:pc}}>wa.me/{config.whatsapp}</span>
+                </div>
+                <div style={{display:"flex",gap:8}}>
+                  <button style={S.btn(pc)} onClick={()=>copyTxt(PITCH_TEMPLATES[pitchIdx].msg+"https://wa.me/"+config.whatsapp)}>📋 Copy Message</button>
+                  <button style={S.pill("#25D366")} onClick={()=>openWA(PITCH_TEMPLATES[pitchIdx].msg)}>💬 WhatsApp pe Bhejein</button>
+                </div>
+              </div>
+
+              <div style={{color:pc,fontWeight:700,marginBottom:12}}>💼 Automation System Bechne ke Packages</div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10}}>
+                {[
+                  {name:"Starter",price:"Rs. 15,000",col:"#4ECDC4",features:["AI Chatbot","Services page","Lead capture","WhatsApp integration"]},
+                  {name:"Professional",price:"Rs. 35,000",col:pc,pop:true,features:["Sab Starter +","Admin panel","Booking system","Order + Payment","Analytics"]},
+                  {name:"Enterprise",price:"Rs. 75,000",col:"#FFD700",features:["Sab Pro +","Custom branding","Multi-user","Priority support","Training session"]},
+                ].map(pkg=>(
+                  <div key={pkg.name} style={{background:"#1a1a1a",border:`2px solid ${pkg.col}${pkg.pop?"":"44"}`,borderRadius:12,padding:14,position:"relative"}}>
+                    {pkg.pop&&<div style={{position:"absolute",top:-10,left:"50%",transform:"translateX(-50%)",background:pc,color:"#fff",fontSize:9,fontWeight:700,padding:"2px 10px",borderRadius:10,whiteSpace:"nowrap"}}>⭐ POPULAR</div>}
+                    <div style={{color:pkg.col,fontWeight:800,fontSize:14}}>{pkg.name}</div>
+                    <div style={{color:"#fff",fontSize:17,fontWeight:900,margin:"6px 0"}}>{pkg.price}</div>
+                    {pkg.features.map(f=><div key={f} style={{fontSize:11,color:"#aaa",padding:"2px 0"}}>✅ {f}</div>)}
+                    <button style={{...S.btn(pkg.col),width:"100%",marginTop:10,fontSize:11}} onClick={()=>copyTxt(`${pkg.name} Package — ${pkg.price}\n${pkg.features.map(f=>"✅ "+f).join("\n")}\n\nContact: wa.me/${config.whatsapp}`)}>📋 Copy Pitch</button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* SETTINGS */}
+          {adminTab==="settings"&&(
+            <div>
+              <div style={S.h2}>⚙️ System Settings</div>
+              <div style={{...S.card,marginBottom:12}}>
+                <div style={{color:pc,fontWeight:700,marginBottom:12}}>🏢 Business Info</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                  {[["Business Name","businessName"],["Tagline","tagline"],["Phone","phone"],["Email","email"],["Address","address"],["WhatsApp No","whatsapp"]].map(([lbl,key])=>(
+                    <div key={key} style={S.fg}>
+                      <label style={S.lbl}>{lbl}</label>
+                      <input style={S.inp} value={config[key]} onChange={e=>setConfig({...config,[key]:e.target.value})}/>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{...S.card,marginBottom:12}}>
+                <div style={{color:pc,fontWeight:700,marginBottom:12}}>💳 Payment Details</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                  {[["JazzCash Number","jazzcash"],["EasyPaisa Number","easypaisa"],["Bank Name","bankName"],["Account Number","bankAccount"],["Account Title","bankTitle"]].map(([lbl,key])=>(
+                    <div key={key} style={S.fg}>
+                      <label style={S.lbl}>{lbl}</label>
+                      <input style={S.inp} value={config[key]} onChange={e=>setConfig({...config,[key]:e.target.value})}/>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{...S.card,marginBottom:12}}>
+                <div style={{color:pc,fontWeight:700,marginBottom:12}}>🎨 Appearance</div>
+                <div style={{display:"flex",gap:20}}>
+                  {[["Primary Color","primaryColor"],["Accent Color","accentColor"]].map(([lbl,key])=>(
+                    <div key={key} style={S.fg}>
+                      <label style={S.lbl}>{lbl}</label>
+                      <div style={{display:"flex",gap:8,alignItems:"center"}}>
+                        <input type="color" value={config[key]} onChange={e=>setConfig({...config,[key]:e.target.value})} style={{width:44,height:36,border:"none",borderRadius:8,cursor:"pointer",background:"none"}}/>
+                        <input style={{...S.inp,width:100}} value={config[key]} onChange={e=>setConfig({...config,[key]:e.target.value})}/>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div style={{...S.card,marginBottom:16}}>
+                <div style={{color:pc,fontWeight:700,marginBottom:12}}>🔐 Security</div>
+                <div style={S.fg}>
+                  <label style={S.lbl}>Admin Password Change Karein</label>
+                  <input type="password" style={{...S.inp,maxWidth:280}} placeholder="New password daalein" onChange={e=>setConfig({...config,adminPassword:e.target.value})}/>
+                </div>
+              </div>
+              <button style={S.btn(pc)} onClick={()=>toast("✅ Settings save ho gayi!")}>💾 Save All Settings</button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ════════════════════════════════════════
+  //  CUSTOMER VIEW
+  // ════════════════════════════════════════
+  const cTabs=[{id:"chat",l:"💬 Chat"},{id:"services",l:"🛠️ Services"},{id:"booking",l:"📅 Book"},{id:"order",l:"🛒 Order"},{id:"payment",l:"💳 Payment"}];
+  const actSvcs=services.filter(s=>s.active);
+  const actCats=[...new Set(actSvcs.map(s=>s.category))];
+
+  return (
+    <div style={S.root}>
+      {notif&&<div style={S.notif}>{notif}</div>}
+      <div style={S.hdr}>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <div style={S.logo}>SPO</div>
+          <div>
+            <div style={{color:pc,fontWeight:800,fontSize:13}}>{config.businessName}</div>
+            <div style={{color:"#555",fontSize:10}}>{config.tagline}</div>
+          </div>
+        </div>
+        <div style={{display:"flex",gap:6}}>
+          <button style={S.pill("#25D366")} onClick={()=>openWA()}>💬 WhatsApp</button>
+          <button style={S.pill("#333")} onClick={()=>setView("login")} title="Admin Panel">⚙️</button>
+        </div>
+      </div>
+      <div style={{display:"flex",background:"#111",borderBottom:"1px solid #1a1a1a",overflowX:"auto"}}>
+        {cTabs.map(t=><button key={t.id} onClick={()=>setCustTab(t.id)} style={{...S.tab,...(custTab===t.id?S.tabOn:{})}}>{t.l}</button>)}
+      </div>
+
+      {/* CHAT */}
+      {custTab==="chat"&&(
+        <div style={{flex:1,display:"flex",flexDirection:"column",height:"calc(100vh - 136px)"}}>
+          <div style={{flex:1,overflowY:"auto",padding:14,display:"flex",flexDirection:"column",gap:10}}>
+            {messages.map((m,i)=>(
+              <div key={i} style={{display:"flex",alignItems:"flex-end",gap:8,justifyContent:m.role==="user"?"flex-end":"flex-start"}}>
+                {m.role==="assistant"&&<div style={{fontSize:20}}>🤖</div>}
+                <div style={{maxWidth:"76%",padding:"9px 13px",borderRadius:16,fontSize:14,lineHeight:1.65,...(m.role==="user"?{background:`linear-gradient(135deg,${pc},#e55520)`,color:"#fff",borderBottomRightRadius:4}:{background:"#1e1e1e",border:"1px solid #2a2a2a",color:"#f0f0f0",borderBottomLeftRadius:4})}}
+                  dangerouslySetInnerHTML={{__html:fmt(m.content)}}/>
+                {m.role==="user"&&<div style={{fontSize:20}}>👤</div>}
+              </div>
+            ))}
+            {loading&&<div style={{display:"flex",gap:8,alignItems:"flex-end"}}>
+              <div style={{fontSize:20}}>🤖</div>
+              <div style={{background:"#1e1e1e",border:"1px solid #2a2a2a",borderRadius:16,borderBottomLeftRadius:4,padding:"11px 14px",display:"flex",gap:6}}>
+                {[0,.2,.4].map(d=><span key={d} style={{width:8,height:8,borderRadius:"50%",background:pc,display:"inline-block",animation:`bounce 1.2s ${d}s infinite`}}/>)}
+              </div>
+            </div>}
+            <div ref={msgEnd}/>
+          </div>
+          <div style={{display:"flex",gap:6,padding:"7px 12px",background:"#0d1a0f",borderTop:"1px solid #1a2a1a",flexWrap:"wrap"}}>
+            <button style={S.pill("#25D366")} onClick={()=>openWA()}>💬 WhatsApp</button>
+            <button style={{...S.pill("#FF6B3522"),border:`1px solid ${pc}44`,color:pc}} onClick={()=>setCustTab("booking")}>📅 Appointment</button>
+            <button style={{...S.pill(ac+"22"),border:`1px solid ${ac}44`,color:ac}} onClick={()=>setCustTab("order")}>🛒 Order</button>
+          </div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:5,padding:"6px 12px",borderTop:"1px solid #1a1a1a"}}>
+            {["Digital Marketing ki info","SEO services batao","Website banana hai","Printing prices?","Free consultation chahiye"].map((q,i)=>(
+              <button key={i} onClick={()=>sendMsg(q)} style={{background:"#1a1a1a",border:`1px solid ${pc}40`,color:pc,padding:"4px 9px",borderRadius:20,fontSize:11,cursor:"pointer"}}>{q}</button>
+            ))}
+          </div>
+          <div style={{display:"flex",gap:8,padding:"9px 12px",borderTop:"1px solid #222",background:"#141414"}}>
+            <textarea value={input} onChange={e=>setInput(e.target.value)}
+              onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMsg();}}}
+              placeholder="Apna sawaal likhein... (Enter to send)" rows={1}
+              style={{flex:1,background:"#1e1e1e",border:"1px solid #333",borderRadius:12,color:"#f0f0f0",padding:"9px 12px",fontSize:14,resize:"none",outline:"none",fontFamily:"inherit"}}/>
+            <button onClick={()=>sendMsg()} disabled={loading||!input.trim()} style={{background:pc,border:"none",borderRadius:12,color:"#fff",width:42,height:42,fontSize:18,cursor:"pointer"}}>➤</button>
+          </div>
+        </div>
+      )}
+
+      {/* SERVICES */}
+      {custTab==="services"&&(
+        <div style={S.pad}>
+          <div style={S.h2}>🛠️ Hamaari Services</div>
+          {actCats.map(cat=>{
+            const cS=actSvcs.filter(s=>s.category===cat);
+            if(!cS.length) return null;
+            return(
+              <div key={cat} style={{marginBottom:20}}>
+                <div style={{color:CAT_COLORS[cat],fontWeight:700,fontSize:14,marginBottom:8}}>{CAT_ICONS[cat]} {cat}</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+                  {cS.map(svc=>(
+                    <div key={svc.id} style={{...S.card,borderTop:`3px solid ${CAT_COLORS[cat]}`}}>
+                      <div style={{fontWeight:700,fontSize:13}}>{svc.name}</div>
+                      <div style={{fontSize:11,color:"#555"}}>{svc.desc}</div>
+                      <div style={{color:CAT_COLORS[cat],fontWeight:700,fontSize:12,margin:"4px 0"}}>{config.currency} {svc.price.toLocaleString()}{svc.maxPrice!==svc.price?" - "+svc.maxPrice.toLocaleString():""}{svc.unit}</div>
+                      <div style={{display:"flex",gap:5,marginTop:6}}>
+                        <button style={{...S.pill(CAT_COLORS[cat]),fontSize:11}} onClick={()=>{setCustTab("chat");setTimeout(()=>sendMsg(`${svc.name} ke baare mein batao`),100);}}>Poochho</button>
+                        <button style={S.pill("#25D366")} onClick={()=>openWA(`${svc.name} ke baare mein jaanna chahta hoon`)}>WA</button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          <div style={{background:"linear-gradient(135deg,#1f1510,#2a1a0a)",border:`1px solid ${pc}33`,borderRadius:12,padding:18,textAlign:"center"}}>
+            <div style={{fontSize:20,marginBottom:6}}>🎁 FREE 30-Min Consultation</div>
+            <div style={{color:"#888",fontSize:12,marginBottom:14}}>No commitment. Bilkul free!</div>
+            <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
+              <button style={S.btn(pc)} onClick={()=>setCustTab("booking")}>📅 Book Karein</button>
+              <button style={S.btn("#25D366")} onClick={()=>openWA("Free consultation chahiye")}>💬 WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* BOOKING */}
+      {custTab==="booking"&&(
+        <div style={S.pad}>
+          <div style={S.h2}>📅 Appointment Book Karein</div>
+          {bookDone?(
+            <div style={S.succ}>
+              <div style={{fontSize:44}}>✅</div>
+              <div style={{fontSize:18,fontWeight:700,color:"#4CAF50",margin:"10px 0"}}>Booking Confirmed!</div>
+              <div style={{color:"#888",fontSize:13,marginBottom:14}}>WhatsApp pe message send ho gaya hai.</div>
+              <div style={{background:"#1a1a1a",borderRadius:10,padding:14,textAlign:"left",marginBottom:14}}>
+                {[["👤",booking.name],["📞",booking.phone],["🛠️",booking.service],["📅",booking.date+" at "+booking.time]].map(([ic,v])=>(
+                  <div key={ic} style={{fontSize:13,color:"#ccc",padding:"5px 0",borderBottom:"1px solid #222"}}>{ic} {v}</div>
+                ))}
+              </div>
+              <button style={S.btn(pc)} onClick={()=>{setBookDone(false);setBooking({name:"",phone:"",email:"",service:"",date:"",time:"",note:""});}}>+ Nai Booking</button>
+            </div>
+          ):(
+            <div style={S.card}>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                {[["Aapka Naam *","text","name","Muhammad Ali"],["Phone *","text","phone","0300-1234567"],["Email","email","email","email@example.com"]].map(([lbl,type,key,ph])=>(
+                  <div key={key} style={S.fg}>
+                    <label style={S.lbl}>{lbl}</label>
+                    <input type={type} style={S.inp} placeholder={ph} value={booking[key]} onChange={e=>setBooking({...booking,[key]:e.target.value})}/>
+                  </div>
+                ))}
+                <div style={S.fg}>
+                  <label style={S.lbl}>Service *</label>
+                  <select style={S.inp} value={booking.service} onChange={e=>setBooking({...booking,service:e.target.value})}>
+                    <option value="">-- Service chunein --</option>
+                    {actCats.map(cat=><optgroup key={cat} label={cat}>{actSvcs.filter(s=>s.category===cat).map(s=><option key={s.id}>{s.name}</option>)}</optgroup>)}
+                    <option>General Consultation</option>
+                  </select>
+                </div>
+                <div style={S.fg}>
+                  <label style={S.lbl}>Tarikh *</label>
+                  <input type="date" style={S.inp} min={new Date().toISOString().split("T")[0]} value={booking.date} onChange={e=>setBooking({...booking,date:e.target.value})}/>
+                </div>
+                <div style={S.fg}>
+                  <label style={S.lbl}>Time *</label>
+                  <select style={S.inp} value={booking.time} onChange={e=>setBooking({...booking,time:e.target.value})}>
+                    <option value="">-- Time chunein --</option>
+                    {TIME_SLOTS.map(t=><option key={t}>{t}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div style={S.fg}>
+                <label style={S.lbl}>Note</label>
+                <textarea style={{...S.inp,resize:"vertical"}} rows={2} placeholder="Koi khaas sawaal..." value={booking.note} onChange={e=>setBooking({...booking,note:e.target.value})}/>
+              </div>
+              <div style={{display:"flex",gap:8,marginTop:12,flexWrap:"wrap"}}>
+                <button style={S.btn(pc)} onClick={submitBook} disabled={!booking.name||!booking.phone||!booking.service||!booking.date||!booking.time}>✅ Confirm & WhatsApp</button>
+                <button style={S.btn("#25D366")} onClick={()=>openWA("Appointment book karni hai")}>💬 Direct WA</button>
+              </div>
+              <div style={{fontSize:11,color:"#444",marginTop:8}}>* Confirm par WhatsApp message automatically send hoga</div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ORDER */}
+      {custTab==="order"&&(
+        <div style={S.pad}>
+          <div style={S.h2}>🛒 Printing Order</div>
+          {oDone?(
+            <div style={S.succ}>
+              <div style={{fontSize:44}}>📦</div>
+              <div style={{fontSize:18,fontWeight:700,color:"#4CAF50",margin:"10px 0"}}>Order Place Ho Gaya!</div>
+              <div style={{color:"#888",fontSize:13,marginBottom:14}}>WhatsApp pe details send ho gayi. Hum rabta karenge.</div>
+              <button style={S.btn(pc)} onClick={()=>{setODone(false);setCart({});setOInfo({name:"",phone:"",address:"",note:""});setPayDone(false);}}>+ Naya Order</button>
+            </div>
+          ):(
+            <div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}}>
+                {printItems.map(item=>(
+                  <div key={item.id} style={S.card}>
+                    <div style={{fontWeight:600,fontSize:13}}>{item.name}</div>
+                    <div style={{color:pc,fontWeight:700,fontSize:12,marginBottom:8}}>{config.currency} {item.price.toLocaleString()}</div>
+                    <div style={{display:"flex",alignItems:"center",gap:8}}>
+                      <button style={{background:pc,border:"none",borderRadius:6,color:"#fff",width:28,height:28,fontSize:18,cursor:"pointer",fontWeight:700}} onClick={()=>setCart(p=>({...p,[item.id]:Math.max(0,(p[item.id]||0)-1)}))}>−</button>
+                      <span style={{minWidth:26,textAlign:"center",fontWeight:700,fontSize:16}}>{cart[item.id]||0}</span>
+                      <button style={{background:pc,border:"none",borderRadius:6,color:"#fff",width:28,height:28,fontSize:18,cursor:"pointer",fontWeight:700}} onClick={()=>setCart(p=>({...p,[item.id]:(p[item.id]||0)+1}))}>+</button>
+                    </div>
+                    {cart[item.id]>0&&<div style={{color:ac,fontSize:11,marginTop:4}}>{config.currency} {(cart[item.id]*item.price).toLocaleString()}</div>}
+                  </div>
+                ))}
+              </div>
+              {cartTotal>0&&(
+                <div style={{background:"#1a1a1a",border:`1px solid ${pc}33`,borderRadius:10,padding:12,marginBottom:12}}>
+                  {printItems.filter(i=>cart[i.id]>0).map(i=>(
+                    <div key={i.id} style={{display:"flex",justifyContent:"space-between",fontSize:12,marginBottom:4}}>
+                      <span>{i.name} ×{cart[i.id]}</span><span>{config.currency} {(cart[i.id]*i.price).toLocaleString()}</span>
+                    </div>
+                  ))}
+                  <div style={{borderTop:"1px solid #333",marginTop:8,paddingTop:8,display:"flex",justifyContent:"space-between",fontWeight:700,color:pc}}>
+                    <span>Total</span><span>{config.currency} {cartTotal.toLocaleString()}</span>
+                  </div>
+                </div>
+              )}
+              <div style={S.card}>
+                <div style={{color:pc,fontWeight:700,marginBottom:10,fontSize:13}}>Customer Details</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+                  {[["Naam *","name","Muhammad Ali"],["Phone *","phone","0300-1234567"]].map(([lbl,key,ph])=>(
+                    <div key={key} style={S.fg}>
+                      <label style={S.lbl}>{lbl}</label>
+                      <input style={S.inp} placeholder={ph} value={oInfo[key]} onChange={e=>setOInfo({...oInfo,[key]:e.target.value})}/>
+                    </div>
+                  ))}
+                </div>
+                <div style={S.fg}>
+                  <label style={S.lbl}>Delivery Address</label>
+                  <input style={S.inp} placeholder="Ghar / Office ka pata" value={oInfo.address} onChange={e=>setOInfo({...oInfo,address:e.target.value})}/>
+                </div>
+                <div style={S.fg}>
+                  <label style={S.lbl}>Special Instructions</label>
+                  <textarea style={{...S.inp,resize:"vertical"}} rows={2} placeholder="Logo, size, etc..." value={oInfo.note} onChange={e=>setOInfo({...oInfo,note:e.target.value})}/>
+                </div>
+                {payDone?(
+                  <div>
+                    <div style={{color:"#4CAF50",fontWeight:700,margin:"10px 0"}}>✅ Payment Confirmed!</div>
+                    <button style={S.btn(pc)} onClick={submitOrder}>📦 Order Place Karein</button>
+                  </div>
+                ):(
+                  <button style={{...S.btn(ac),marginTop:12}} onClick={()=>{if(!oInfo.name||!oInfo.phone){toast("Naam aur phone zaroor bharein!");return;}if(cartTotal===0){toast("Koi item select karein!");return;}setCustTab("payment");}}>
+                    💳 Payment Karein ({config.currency} {cartTotal.toLocaleString()})
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* PAYMENT */}
+      {custTab==="payment"&&(
+        <div style={S.pad}>
+          <div style={S.h2}>💳 Payment</div>
+          <div style={{display:"flex",gap:8,marginBottom:16}}>
+            {[["jazzcash","💛 JazzCash"],["easypaisa","💚 EasyPaisa"],["bank","🏦 Bank"]].map(([id,lbl])=>(
+              <button key={id} onClick={()=>setPayM(id)} style={{flex:1,padding:"10px 6px",borderRadius:10,border:`2px solid ${payM===id?pc:"#333"}`,background:payM===id?"#1f1510":"#1a1a1a",color:payM===id?pc:"#888",fontWeight:700,fontSize:12,cursor:"pointer"}}>{lbl}</button>
+            ))}
+          </div>
+
+          <div style={S.card}>
+            {payM==="jazzcash"&&<>
+              <div style={{textAlign:"center",marginBottom:12}}>
+                <div style={{fontSize:30,marginBottom:4}}>💛</div>
+                <div style={{color:"#FFD700",fontWeight:700,fontSize:16}}>JazzCash</div>
+                <div style={{color:"#888",fontSize:12,marginTop:4}}>Is number pe send karein:</div>
+              </div>
+              <div style={{background:"#111",borderRadius:10,padding:16,textAlign:"center",marginBottom:14}}>
+                <div style={{color:"#FFD700",fontSize:24,fontWeight:900,letterSpacing:3}}>{config.jazzcash}</div>
+                <button style={{...S.pill("#333"),marginTop:8,fontSize:11}} onClick={()=>copyTxt(config.jazzcash)}>📋 Copy Number</button>
+              </div>
+            </>}
+            {payM==="easypaisa"&&<>
+              <div style={{textAlign:"center",marginBottom:12}}>
+                <div style={{fontSize:30,marginBottom:4}}>💚</div>
+                <div style={{color:"#4CAF50",fontWeight:700,fontSize:16}}>EasyPaisa</div>
+                <div style={{color:"#888",fontSize:12,marginTop:4}}>Is number pe send karein:</div>
+              </div>
+              <div style={{background:"#111",borderRadius:10,padding:16,textAlign:"center",marginBottom:14}}>
+                <div style={{color:"#4CAF50",fontSize:24,fontWeight:900,letterSpacing:3}}>{config.easypaisa}</div>
+                <button style={{...S.pill("#333"),marginTop:8,fontSize:11}} onClick={()=>copyTxt(config.easypaisa)}>📋 Copy Number</button>
+              </div>
+            </>}
+            {payM==="bank"&&<>
+              <div style={{textAlign:"center",marginBottom:12}}>
+                <div style={{fontSize:30,marginBottom:4}}>🏦</div>
+                <div style={{color:ac,fontWeight:700,fontSize:16}}>Bank Transfer</div>
+              </div>
+              {[["Bank",config.bankName],["Account Title",config.bankTitle],["Account Number",config.bankAccount]].map(([lbl,val])=>(
+                <div key={lbl} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid #222"}}>
+                  <span style={{color:"#666",fontSize:13}}>{lbl}</span>
+                  <div style={{display:"flex",gap:8,alignItems:"center"}}>
+                    <span style={{color:"#ddd",fontSize:13,fontWeight:600}}>{val}</span>
+                    <button style={{...S.pill("#333"),fontSize:10,padding:"4px 8px"}} onClick={()=>copyTxt(val)}>📋</button>
+                  </div>
+                </div>
+              ))}
+            </>}
+            <div style={{color:pc,fontWeight:700,textAlign:"center",fontSize:20,margin:"16px 0"}}>{config.currency} {cartTotal.toLocaleString()}</div>
+            <div style={{color:"#555",fontSize:11,textAlign:"center",marginBottom:14}}>Payment karne ke baad "Confirm" press karein</div>
+            <button style={{...S.btn(pc),width:"100%"}} onClick={()=>{setPayDone(true);setCustTab("order");toast("✅ Payment confirmed!");}}>✅ Payment Ho Gayi — Confirm Karein</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
